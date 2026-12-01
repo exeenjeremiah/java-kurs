@@ -12,7 +12,12 @@ public class Main {
 
 
         try {
-            file.createNewFile();
+
+            if (file.createNewFile()) {
+                System.out.println("Utworzono plik");
+            } else {
+                System.out.println("Plik już istnieje");
+            }
 
             FileWriter writer = new FileWriter(file, true);
             {
